@@ -1,0 +1,442 @@
+package utils;
+
+import com.ibm.icu.text.RuleBasedNumberFormat;
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import stepDefinition.Hooks;
+
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.sql.Timestamp;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.*;
+
+public class GenericUtils {
+    public WebDriver driver;
+    public static int statusCount;
+
+    public GenericUtils(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    JavascriptExecutor js;
+    List<Map<String, String>> logintestData, arrangementTestData;
+
+    ///1
+    public void getWindows(String win) {
+        Set<String> allWindows = driver.getWindowHandles();
+        for (String child : allWindows) {
+            driver.switchTo().window(child);
+            if (driver.getTitle().contains(win)) {
+                System.out.println(driver.getTitle());
+                break;
+            }
+        }
+    }
+
+    ///2
+    public String getWindows(int index) {
+        String parentWindow = driver.getWindowHandle();
+        Set<String> allWindows = driver.getWindowHandles();
+        List<String> windows = new ArrayList<>(allWindows);
+        driver.switchTo().window(windows.get(index));
+        String childUrl = driver.getCurrentUrl();
+        for (String window : windows) {
+            if (!window.equals(parentWindow)) {
+                driver.switchTo().window(window);
+                driver.close();
+            }
+        }
+        driver.switchTo().window(parentWindow);
+        return childUrl;
+    }
+
+    ///3
+    public String getWindows() {
+        String parentWindow = driver.getWindowHandle();
+        Set<String> allWindows = driver.getWindowHandles();
+
+        String childUrl = "";
+        for (String window : driver.getWindowHandles()) {
+            if (!window.equals(parentWindow)) {
+                driver.switchTo().window(window);
+                if (Objects.requireNonNull(driver.getCurrentUrl()).contains("https")) {
+                    childUrl = driver.getCurrentUrl();
+                }
+                driver.close();
+            }
+        }
+        driver.switchTo().window(parentWindow);
+        return childUrl;
+    }
+
+    ///4
+    public SearchContext shadowLocator(WebElement root) {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        SearchContext shadowDom = (SearchContext) js.executeScript("return arguements[0].shadowRoot", root);
+        return shadowDom;
+    }
+
+    ///5
+    public String timeStamp() {
+        Timestamp instant = Timestamp.from(Instant.now());
+        return String.valueOf(instant).replaceAll("[^0-9]", "");
+    }
+
+
+    ///6
+    public void scroll(WebElement element) {
+        js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].scrollIntoView();", element);
+    }
+
+    ///7
+    public Set<Integer> searchAndGetWebElement(String element, String text, Set<Integer> indexSet) {
+        Set<Integer> revisedSet = new LinkedHashSet<>();
+        for (int i : indexSet) {
+            String elementName = driver.findElement(By.xpath(element.concat("[" + i + "]"))).getText();
+            if (elementName.contains(text)) {
+                revisedSet.add(i);
+            }
+
+        }
+        Assert.assertTrue(revisedSet.size() > 0, "Components not found in searchAbdGetWebElement");
+        return revisedSet;
+    }
+
+    ///8
+    public Set<Integer> indexSetWrapper(String elements) {
+        int size = driver.findElements(By.xpath(elements)).size();
+        Set<Integer> indexSet = new LinkedHashSet<>();
+        for (int i = 1; i <= size; i++) {
+            indexSet.add(i);
+        }
+        return indexSet;
+    }
+
+    ///9
+    public Set<Integer> tableRowColumnIndex(String column, String columnValue, String row, String rowValue) throws InterruptedException {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30, 1));
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath(column)));
+        synchronized (this) {
+            this.wait(500);
+        }
+        List<WebElement> columns = driver.findElements(By.xpath(column));
+
+        Set<Integer> indexSet = new LinkedHashSet<>();
+        for (WebElement columnHeader : columns) {
+            if (columnHeader.getText().contains(columnValue)) {
+                indexSet.add(columns.indexOf(columnHeader) + 1);
+                break;
+            }
+        }
+        Assert.assertTrue(indexSet.size() > 0, "Components not found in column header");
+        row = row.replaceAll("columnIndex", String.valueOf(indexSet.toArray(new Integer[0])[0]));
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath(row)));
+        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.xpath(row)));
+        synchronized (this) {
+            this.wait(500);
+        }
+        List<WebElement> rows = driver.findElements(By.xpath(row));
+        for (WebElement rowHeader : rows) {
+            if (rowHeader.getText().contains(rowValue)) {
+                indexSet.add(rows.indexOf(rowHeader) + 1);
+                break;
+            }
+        }
+        Assert.assertTrue(indexSet.size() > 1, "Components not found in column header");
+
+        return indexSet;
+    }
+
+    ///10
+    public void textValidation(String expected, String element, String message) {
+        String actual = driver.findElement(By.xpath(element)).getText();
+        Assert.assertEquals(actual, expected, message);
+    }
+
+
+    ///11
+    public void textValidation(String expected, By element, String message) {
+        String actual = driver.findElement(element).getText();
+        Assert.assertEquals(actual, expected, message);
+    }
+
+    ///12
+    public String excelImportAction(String data, String columnHeader, String rowId) {
+        arrangementTestData = Hooks.excelArrangementData;
+        System.out.println(arrangementTestData.size());
+        data = (data.equals("<fetch")) ? arrangementTestData.get(Integer.parseInt(rowId) - 1).get(columnHeader) : data;
+        return data;
+    }
+
+    ///13
+    public String todayDate() {
+        LocalDate today = LocalDate.now();
+        return String.valueOf(today.getDayOfMonth());
+    }
+
+
+    ///14
+    public LocalTime presentTime() {
+        return LocalTime.now();
+    }
+
+
+    ///15for the given column name and row number, this will pick the element
+    public String pickCellValueFromTRtable(String columnName, String rowName) {
+        String cellValue = "";
+        return cellValue;
+    }
+
+    ///16
+//    public String excelImport(String data, String columnHeader){
+//        logintestData = Hooks.excelLoginData;
+//        data = (data.equals("<fetch>"))?logintestData.get(0).get(columnHeader):data;
+//        return data;
+//    }
+
+
+    ///17
+    public void excelExport(String cellValue) throws IOException {
+        Workbook workbook = new XSSFWorkbook();
+        Sheet sheet = workbook.createSheet("Data");
+        Row row2 = sheet.createRow(1);
+        row2.createCell(0).setCellValue(1);
+        row2.createCell(1).setCellValue(cellValue);
+
+        FileOutputStream fileOut = new FileOutputStream("src/test/resources/result.xlsx");
+        workbook.write(fileOut);
+        workbook.close();
+        fileOut.close();
+
+        System.out.println("Excel written successfully!");
+    }
+
+
+    ///18
+    public String excelImport(String path, String sheetName, int row, int col) throws IOException {
+        FileInputStream fis = new FileInputStream("src/test/resources/result.xlsx");
+        Workbook wb = new XSSFWorkbook(fis);
+        Sheet sheet = wb.getSheet("Data");
+        Cell cell = sheet.getRow(1).getCell(1);
+
+        cell.setCellType(CellType.STRING);
+        String value = cell.getStringCellValue();
+        wb.close();
+        fis.close();
+
+        return value;
+    }
+
+    ///19
+    public String timeInWords() {
+        LocalTime time = LocalTime.now();
+        int hour = time.getHour();
+        int minute = time.getMinute();
+        RuleBasedNumberFormat nf = new RuleBasedNumberFormat(Locale.ENGLISH, RuleBasedNumberFormat.SPELLOUT);
+        return nf.format(hour) + " " + nf.format(minute);
+    }
+
+    ///20
+    public void logStatus(String statusMesage) {
+        statusCount += 1;
+        System.out.println("*****Step" + statusCount + "*********");
+        System.out.println(statusMesage);
+    }
+
+    ///21
+    public Map<String, String> keyValuedPairs(String pattern) {
+        Map<String, String> keyValues = new LinkedHashMap<>();
+        String[] pairs = pattern.split(";");
+        List<String> components = new ArrayList<>();
+
+        for (String pair : pairs) {
+            components.addAll(Arrays.asList(pair.split(":")));
+        }
+        for (int i = 0; i < components.size(); i = i + 2) {
+            keyValues.put(components.get(i), components.get(i + 1));
+        }
+        return keyValues;
+    }
+
+    ///22
+    public List<String> keyLabels(String pattern) {
+        List<String> keylabels = new ArrayList<>();
+        String[] pairs = pattern.split(",");
+        for (String pair : pairs) {
+            keylabels.addAll(Arrays.asList(pair.split(":")));
+        }
+        return keylabels;
+    }
+
+    ///23
+    public Map<String, String> keyValuedTablePairs(String pattern) {
+        Map<String, String> keyValues = new LinkedHashMap<>();
+        String[] pairs = pattern.split(";");
+        List<String> components = new ArrayList<>();
+        for (String pair : pairs) {
+            components.addAll(Arrays.asList(pair.split(":")));
+        }
+        for (int i = 0; i < components.size(); i = i + 2) {
+            keyValues.put(components.get(i), components.get(i + 1));
+        }
+
+        return keyValues;
+    }
+
+    ///24
+    public void takenScreenShots() {
+    }
+
+    ///25
+    public String gncInterestImport(String cellValue, String header, String query, int num) throws IOException {
+        FileInputStream fis = new FileInputStream("src/test/resources/fsf.xlsx");
+        Workbook workbook = new XSSFWorkbook(fis);
+        Sheet sheet = workbook.getSheet("Data");
+        Cell cell;
+        int col = 0;
+        int i = 0;
+        String value = "";
+        Row headers;
+
+        switch (query) {
+            case "rowSize":
+                value = String.valueOf(sheet.getPhysicalNumberOfRows());
+                break;
+            case "rowNum":
+                headers = sheet.getRow(0);
+                for (Cell columnName : headers) {
+                    if (columnName.getStringCellValue().equals(header)) {
+                        col = i;
+                        break;
+                    }
+                    i++;
+                }
+                cell = sheet.getRow(num).getCell(col, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
+                value = cell.getStringCellValue();
+                break;
+            case "writeCell":
+                Row row = sheet.getRow(num);
+                headers = sheet.getRow(0);
+                for (Cell collumnName : headers) {
+                    if (collumnName.getStringCellValue().equals(header)) {
+                        col = i;
+                        break;
+                    }
+                    i++;
+                }
+                cell = row.getCell(col);
+                if (cell == null) {
+                    cell = row.createCell(i);
+                }
+                cell.setCellValue(cellValue);
+                System.out.println(cell.getStringCellValue());
+                workbook.setForceFormulaRecalculation(true);
+                break;
+
+            default:
+                break;
+
+        }
+        fis.close();
+        FileOutputStream fos = new FileOutputStream("src/test/resources/interestRateCheck/df.xlsx");
+        workbook.write(fos);
+        fos.close();
+        workbook.close();
+        return value;
+    }
+
+    ///26
+    public void excelDriver(String cellValue, String header, String query, int num, String sheetName) throws IOException {
+        FileInputStream fis = new FileInputStream("src/test/resources/fsf.xlsx");
+        Workbook workbook = new XSSFWorkbook(fis);
+        Sheet sheet = workbook.getSheet(sheetName);
+        Cell cell=null;
+        Row headers = sheet.getRow(0);
+        int col = 0;
+        int i = 0;
+        int rowIndex = 1;
+        String value = "";
+        boolean cellStatus = true;
+        for (Cell columnName : headers) {
+            if (columnName.getStringCellValue().equals(header)) {
+                col = i;
+                break;
+            }
+            i++;
+        }
+        while (cellStatus){
+            Row row = sheet.getRow(rowIndex);
+            if(row==null && query.equals("new row")){
+                row = sheet.createRow(rowIndex);
+                cell = row.createCell(col);
+                if(cell.getStringCellValue()==null||cell.getStringCellValue().isEmpty()){
+                    cell.setCellValue(cellValue);
+                    cellStatus=false;
+                }
+            }else if(row!=null && !query.equals("new row")){
+                cell = row.getCell(col);
+                if(cell==null){
+                    cell=row.createCell(col);
+                }
+                if(cell.getStringCellValue()==null||cell.getStringCellValue().isEmpty()){
+                    cell.setCellValue(cellValue);
+                    cellStatus=false;
+                }else {
+                    rowIndex++;
+                    continue;
+                }
+            } else if (row==null) {
+                row = sheet.createRow(rowIndex);
+                cell = row.createCell(col);
+                if(cell.getStringCellValue()==null||cell.getStringCellValue().isEmpty()){
+                    cell.setCellValue(cellValue);
+                    cellStatus=false;
+                }
+
+            }
+            rowIndex++;
+        }
+
+
+
+
+
+        fis.close();
+        FileOutputStream fos = new FileOutputStream("src/test/resources/interestRateCheck/df.xlsx");
+        workbook.write(fos);
+        fos.close();
+        workbook.close();
+
+    }
+
+    public void gncInterstExport(int rowNum, String header, String cellCalue) throws IOException{
+        Workbook workbook = new XSSFWorkbook();
+        Sheet sheet = workbook.createSheet("Data");
+        Row row = sheet.getRow(1);
+        row.createCell(10).setCellValue(cellCalue);
+        int col,i=0;
+        FileOutputStream fileOut = new FileOutputStream("src/test/resources/interestRateCheck/df.xlsx");
+        workbook.write(fileOut);
+
+        workbook.close();
+        fileOut.close();
+        System.out.println("Excel written successully");
+    }
+
+    public void collorPalette(String header){}
+    public String colorCodes(String value){
+
+        return value;
+    }
+
+}
