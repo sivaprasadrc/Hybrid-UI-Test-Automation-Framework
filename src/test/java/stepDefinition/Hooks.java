@@ -7,16 +7,16 @@ import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import io.cucumber.java.*;
 import org.apache.commons.io.FileUtils;
+import org.apache.poi.ss.usermodel.Workbook;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import pageObjects.PageObjectManager;
-import utils.ExcelReader;
-import utils.GenericUtils;
-import utils.TestBase;
-import utils.TestContextSetup;
+import utils.*;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -35,11 +35,14 @@ import java.util.Map;
 public class Hooks {
     TestContextSetup tc;
     TestBase testBase;
+    Workbook workbook;
+    FileInputStream fis;
+    FileOutputStream fos;
+    String targetPath;
     private static ExtentReports extent;
     private static ExtentTest scenarioTest;
 
-    GenericUtils gu;
-    PageObjectManager pageObjectManager;
+
     public static List<Map<String,String>> excelLoginData, excelArrangementData; //Stores Excel Test Data
 
     public Hooks(TestContextSetup tc){
@@ -53,10 +56,15 @@ public class Hooks {
     public void beforeArrangements() throws IOException {
         System.out.println("Always Before");
         testBase = new TestBase();
-        tc.driver= testBase.WebDriverManager(); //Life getting from Test Base
-        String targetPath = "test-output/Excel Report/reportie.xlsx";
-        String sourcePath = "src/test/resources/interestRateCheck/xxx.xlsx";
-        Files.copy(Paths.get(sourcePath),Paths.get(targetPath), StandardCopyOption.REPLACE_EXISTING);
+        //driver going from base to tc
+        tc.setDriver(testBase.WebDriverManager());
+        tc.setPageObjectManager(new PageObjectManager(tc.getDriver()));
+        tc.setUtilityManager(new UtilityManager(tc.getDriver(),tc.getReportFilePath(),tc.getWorkbook()));
+        tc.setGenericUtils(tc.getUtilityManager().getUtils());
+        //Life getting from Test Base
+//        String targetPath = "test-output/Excel Report/reportie.xlsx";
+//        String sourcePath = "src/test/resources/interestRateCheck/xxx.xlsx";
+//        Files.copy(Paths.get(sourcePath),Paths.get(targetPath), StandardCopyOption.REPLACE_EXISTING);
     }
     @Before(order=2)
     public void loadTestData() throws IOException {
@@ -93,7 +101,7 @@ public class Hooks {
 
     @AfterStep
     public  void takeScreenshots(Scenario scenario) throws IOException{
-        WebDriver driver = tc.driver;
+        WebDriver driver = tc.getDriver();
         if(scenario.isFailed()){
             File sourcePath =  ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
             FileUtils.copyFile(sourcePath,new File("headless_debug.png"));

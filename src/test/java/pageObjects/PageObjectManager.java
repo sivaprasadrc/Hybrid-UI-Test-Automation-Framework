@@ -8,18 +8,25 @@ import utils.TestContextSetup;
 public class PageObjectManager {
     public WebDriver driver;
     public LandingPage lp;
+    public Components co;
     public GenericUtils gu;
+    public GNCInterestRate gir;
 
-    public PageObjectManager(TestContextSetup tc){
-        this.driver = tc.driver;
+    public PageObjectManager(WebDriver driver){
+        this.driver = driver;
     }
 
     public LandingPage getLandingPage(){
-        lp = new LandingPage(driver);
+        lp = (lp==null)?new LandingPage(driver):lp;
         return lp;
     }
-    public GenericUtils getUtils(){
-        gu = new GenericUtils(driver);
-        return gu;
+    public Components getComponents(){
+        co = (co==null)?new Components(driver):co;
+        return co;
     }
+    public GNCInterestRate getGNCInterestRate(){
+        gir = (gir==null)?new GNCInterestRate(driver,getComponents()):gir;
+        return gir;
+    }
+
 }

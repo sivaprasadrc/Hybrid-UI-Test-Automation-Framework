@@ -22,9 +22,14 @@ import java.util.*;
 public class GenericUtils {
     public WebDriver driver;
     public static int statusCount;
+    TestContextSetup tc;
+    String reportFilePath;
+    Workbook workbook;
 
-    public GenericUtils(WebDriver driver) {
+    public GenericUtils(WebDriver driver,String reportFilePath, Workbook workbook) {
         this.driver = driver;
+        this.reportFilePath = reportFilePath;
+        this.workbook = workbook;
     }
 
     JavascriptExecutor js;

@@ -8,8 +8,19 @@ public class LandingPage {
         this.driver = driver;
     }
 
-    public String goToLandingPage(String url){
-        driver.get(url);
+    public String goToLandingPage(){
+       
         return driver.getCurrentUrl();
+    }
+
+    public void sendKeys(String userName, String username) {
+    }
+
+    public void click(String login) {
+    }
+    public void click(String login,String header) {
+    }
+
+    public void switchToIframe() {
     }
 }

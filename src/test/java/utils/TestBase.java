@@ -24,6 +24,8 @@ public class TestBase {
             driver.manage().window().maximize();
         }
         System.out.println("Current widow size: "+driver.manage().window().getSize());
+        String baseUrl = EnvConfigReader.get("base.url");//Refer envConfig
+        driver.get(baseUrl);
         return driver;
     }
 }

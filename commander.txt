@@ -1,4 +1,4 @@
 $env:USERNAME=*****
 $env:PASSWORD=*****
 mvn test "-Dcucumber.filter.tags=@SpeedMembership and @SpeedCrditCasrdLoan"
-mvn test "-Denv=uat" "-Dcucumber.filter.tags=@SpeedMembership"
+mvn test "-Denv=uat" "-Dcucumber.filter.tags=@JointHomeLoan"
