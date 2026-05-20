@@ -51,10 +51,11 @@ public class Hooks {
 
 
 
-
     @Before(order = 1)
     public void beforeArrangements() throws IOException {
         System.out.println("Always Before");
+
+        //Driver setup
         testBase = new TestBase();
         //driver going from base to tc
         tc.setDriver(testBase.WebDriverManager());

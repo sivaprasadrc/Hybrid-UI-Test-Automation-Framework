@@ -2,3 +2,4 @@
 /test-output/
 /.idea/
 *.iml
+/test/java/envConfig/

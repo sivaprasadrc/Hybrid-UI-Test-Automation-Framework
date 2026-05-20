@@ -51,7 +51,7 @@ Feature: Automated Process
 
     And Check header: "Property Details"
     And Click radios: "No,New,20 yrs,Fortnightly"
-    And User Fills Textboxes: "What is the estimated purchase price:500000;How would you like to borrow:200000;How much deposit:300000"
+    And User Fills Textboxes: "What is the estimated purchase price:500000;How much would you like to borrow:200000;How much deposit:300000"
     Then Click button: "Continue"
 
     And Check header: "Let's select your product features"
@@ -63,8 +63,8 @@ Feature: Automated Process
     Then Click button: "Continue"
 
     And Check header: "Let's talk about your income"
-    And RowSet: "Base salary:10000;Self-Employed Income:20000;Regular Overtime:30000;Bonus:40000"
-    And RowSetDrop: "Base salary:Fortnightly;Self-Employed Income:Monthly;Regular Overtime:Weekly;Bonus:Annually"
+    And RowSet: "Base Salary:10000;Self-Employed Income:20000;Regular Overtime:30000;Bonus:40000"
+    And RowSetDrop: "Base Salary:Fortnightly;Self-Employed Income:Monthly;Regular Overtime:Weekly;Bonus:Annually"
     Then Click button: "Continue"
 
 
@@ -118,14 +118,14 @@ Feature: Automated Process
     And Check header: "Application Assessment"
     Then Click button: "Continue"
 
-    And Check header: "Additional income Details"
+    And Check header: "Additional Income Details"
     And User Fills Textboxes: "Where are you currently employed:CERN;What is your current job title:Scientist"
     And User selects Dropdowns: "Occupation:Professional;Employment Status:Full Time Employed"
     And Click radio: "Under 2 years"
-    And User Fills Textboxes: "Where were ypu previously employed:CERN"
+    And User Fills Textboxes: "Where were you previously employed:CERN"
     Then Click button: "Continue"
 
-    And Check header: "Verrifying your identity"
+    And Check header: "Verifying your identity"
     And Click radio: "No"
     Then Click button: "Continue"
 
