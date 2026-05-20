@@ -2,4 +2,4 @@
 /test-output/
 /.idea/
 *.iml
-/src/test/java/envConfig/
+/src/test/java/envConfig/uat.properties
