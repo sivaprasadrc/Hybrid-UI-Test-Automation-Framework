@@ -1,19 +1,22 @@
-package utils;
+package context;
 
 import org.apache.poi.ss.usermodel.Workbook;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.devtools.v85.page.Page;
-import pageObjects.PageObjectManager;
+import managers.PageObjectManager;
+import utils.GenericUtils;
+import services.ReportService;
+import managers.UtilityManager;
 
 public class TestContextSetup {
     private WebDriver driver;
     private PageObjectManager pageObjectManager;
     private GenericUtils genericUtils;
     private String reportFilePath;
+    private String templateFilePath;
     private UtilityManager utilityManager;
     private Workbook workbook;
-
+    private ReportService reportService;
+    private Workbook template;
 
     public WebDriver getDriver(){
         return driver;
@@ -35,6 +38,9 @@ public class TestContextSetup {
         this.genericUtils = genericUtils;
     }
 
+    public String getTemplateFilePath(){return templateFilePath;}
+    public void setTemplateFilePath(String templateFilePath){this.templateFilePath=templateFilePath;}
+
     public String getReportFilePath(){
         return reportFilePath;
     }
@@ -53,5 +59,13 @@ public class TestContextSetup {
     public void setWorkbook(Workbook workbook){
         this.workbook = workbook;
     }
+    public ReportService getReportService(){
+        return reportService;
+    }
+    public void setReportService(ReportService reportService){
+        this.reportService = reportService;
+    }
+    public Workbook getTemplate(){return template;}
+    public void setTemplate(Workbook template){this.template=template;}
 
 }

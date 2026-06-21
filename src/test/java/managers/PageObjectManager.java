@@ -1,19 +1,28 @@
-package pageObjects;
+package managers;
 
-import io.cucumber.java.jv.Lan;
 import org.openqa.selenium.WebDriver;
+import pageObjects.*;
 import utils.GenericUtils;
-import utils.TestContextSetup;
 
 public class PageObjectManager {
     public WebDriver driver;
     public LandingPage lp;
     public Components co;
     public GenericUtils gu;
+    public DocumentPage dp;
     public GNCInterestRate gir;
+    public ValidationPage vp;
 
     public PageObjectManager(WebDriver driver){
         this.driver = driver;
+    }
+    public ValidationPage getValidationPage(){
+        vp = (vp==null)?new ValidationPage(driver):vp;
+        return vp;
+    }
+    public DocumentPage getDocumentPage(){
+        dp = (dp==null)?new DocumentPage(driver):dp;
+        return dp;
     }
 
     public LandingPage getLandingPage(){

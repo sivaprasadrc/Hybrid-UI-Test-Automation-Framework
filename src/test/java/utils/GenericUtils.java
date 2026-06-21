@@ -1,15 +1,17 @@
 package utils;
 
 import com.ibm.icu.text.RuleBasedNumberFormat;
+import context.TestContextSetup;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
-import stepDefinition.Hooks;
+import hooks.Hooks;
 
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.sql.Timestamp;
@@ -304,8 +306,8 @@ public class GenericUtils {
 
     ///25
     public String gncInterestImport(String cellValue, String header, String query, int num) throws IOException {
-        FileInputStream fis = new FileInputStream("src/test/resources/fsf.xlsx");
-        Workbook workbook = new XSSFWorkbook(fis);
+//        FileInputStream fis = new FileInputStream("src/test/resources/fsf.xlsx");
+//        Workbook workbook = new XSSFWorkbook(fis);
         Sheet sheet = workbook.getSheet("Data");
         Cell cell;
         int col = 0;
@@ -352,11 +354,11 @@ public class GenericUtils {
                 break;
 
         }
-        fis.close();
-        FileOutputStream fos = new FileOutputStream("src/test/resources/interestRateCheck/df.xlsx");
+//        fis.close();
+        FileOutputStream fos = new FileOutputStream(reportFilePath);
         workbook.write(fos);
-        fos.close();
-        workbook.close();
+//        fos.close();
+//        workbook.close();
         return value;
     }
 
@@ -444,4 +446,30 @@ public class GenericUtils {
         return value;
     }
 
+    public void importDropDownLabel(String label, String dropValues) throws IOException {
+
+        Sheet sheet = workbook.getSheet("Drop Down Values");
+        int rowNum = 1;
+        while(true){
+            Row row = sheet.getRow(rowNum);
+            if(row==null){
+                row = sheet.createRow(rowNum);
+                row.createCell(0).setCellValue(label);
+                row.createCell(1).setCellValue(dropValues);
+                break;
+            }
+            Cell cell = row.getCell(0);
+            //first cell blanck
+            if(cell==null||cell.getCellType()==CellType.BLANK||cell.getStringCellValue().trim().isEmpty()){
+                row.createCell(0).setCellValue(label);
+                row.createCell(1).setCellValue(dropValues);
+                break;
+            }
+            rowNum++;
+        }
+        workbook.setForceFormulaRecalculation(true);
+        FileOutputStream fos = new FileOutputStream(reportFilePath);
+        workbook.write(fos);
+
+    }
 }

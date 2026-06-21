@@ -3,11 +3,12 @@ package stepDefinition;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import pageObjects.Components;
-import pageObjects.PageObjectManager;
+import managers.PageObjectManager;
 import utils.GenericUtils;
-import utils.TestContextSetup;
-import utils.UtilityManager;
+import context.TestContextSetup;
+import managers.UtilityManager;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -93,7 +94,7 @@ public class ComponentFunctionalityStepDefinition {
     }
 
     @And("User selects Dropdowns: {string}")
-    public void userSelectsDropdowns(String pattern) {
+    public void userSelectsDropdowns(String pattern) throws IOException {
         if (!pattern.isEmpty()) {
 
             gu = utilityManager.getUtils();

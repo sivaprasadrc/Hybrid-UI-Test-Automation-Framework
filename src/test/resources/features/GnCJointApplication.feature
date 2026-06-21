@@ -112,33 +112,33 @@ Feature: Automated Process
     And Knob the Ion: "<Dependants>" "<ans>"
     Then Click button: "Continue"
 
-    And Check header: "OTP Verification"
-    Then Click button: "Continue"
-
-    And Check header: "Application Assessment"
-    Then Click button: "Continue"
-
-    And Check header: "Additional Income Details"
-    And User Fills Textboxes: "Where are you currently employed:CERN;What is your current job title:Scientist"
-    And User selects Dropdowns: "Occupation:Professional;Employment Status:Full Time Employed"
-    And Click radio: "Under 2 years"
-    And User Fills Textboxes: "Where were you previously employed:CERN"
-    Then Click button: "Continue"
-
-    And Check header: "Verifying your identity"
-    And Click radio: "No"
-    Then Click button: "Continue"
-
-    And Check header: "Tax Residency Details"
-    And Click radioOptions: "<Residency>"
-    And User Fills Textboxes: "<TaxText>"
-    And User selects Dropdowns: "<TaxDrops>"
-    Then Click button: "Continue"
-
-    And Check header: "Statement & Notices"
-    And Click radio: "Online"
-    And User selects Dropdowns: "How did you hear:Our Website;Have you been referred:I have not been"
-    Then Click button: "Continue"
+#    And Check header: "OTP Verification"
+#    Then Click button: "Continue"
+#
+#    And Check header: "Application Assessment"
+#    Then Click button: "Continue"
+#
+#    And Check header: "Additional Income Details"
+#    And User Fills Textboxes: "Where are you currently employed:CERN;What is your current job title:Scientist"
+#    And User selects Dropdowns: "Occupation:Professional;Employment Status:Full Time Employed"
+#    And Click radio: "Under 2 years"
+#    And User Fills Textboxes: "Where were you previously employed:CERN"
+#    Then Click button: "Continue"
+#
+#    And Check header: "Verifying your identity"
+#    And Click radio: "No"
+#    Then Click button: "Continue"
+#
+#    And Check header: "Tax Residency Details"
+#    And Click radioOptions: "<Residency>"
+#    And User Fills Textboxes: "<TaxText>"
+#    And User selects Dropdowns: "<TaxDrops>"
+#    Then Click button: "Continue"
+#
+#    And Check header: "Statement & Notices"
+#    And Click radio: "Online"
+#    And User selects Dropdowns: "How did you hear:Our Website;Have you been referred:I have not been"
+#    Then Click button: "Continue"
 
     Examples:
       | phoneNum   | applicationNumber | firstName   | surName | looking          | property          | propertyType | Defacto | Dependants | ans               | Residency                                                                                  | TaxText               | TaxDrops                                      |

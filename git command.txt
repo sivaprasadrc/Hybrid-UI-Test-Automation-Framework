@@ -3,3 +3,9 @@ git commit -m "Initial Commit"
 git remote remove origin
 git remote add origin https://github.com/sivaprasadrc/ATLAS.git
 git push -u origin main
+
+
+
+
+Stop Tracking
+git rm -r --cached src/test/java/envConfig

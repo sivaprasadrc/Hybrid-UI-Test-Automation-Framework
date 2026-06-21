@@ -1,18 +1,13 @@
 package stepDefinition;
 
-import io.cucumber.java.Scenario;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import pageObjects.LandingPage;
-import pageObjects.PageObjectManager;
-import utils.EnvConfigReader;
+import managers.PageObjectManager;
 import utils.GenericUtils;
-import utils.TestContextSetup;
-import utils.UtilityManager;
-
-import java.io.IOException;
+import context.TestContextSetup;
+import managers.UtilityManager;
 
 public class LandingPageStepDefinition {
     TestContextSetup tc;

@@ -1,7 +1,8 @@
-package utils;
+package managers;
 
 import org.apache.poi.ss.usermodel.Workbook;
 import org.openqa.selenium.WebDriver;
+import utils.GenericUtils;
 
 public class UtilityManager {
     WebDriver driver;

@@ -1,14 +1,18 @@
 package pageObjects;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.GenericUtils;
 
+import java.io.IOException;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Components {
     public WebDriver driver;
@@ -198,12 +202,66 @@ public class Components {
         }
     }
 
-    public void selectDropDown(String label, String value, GenericUtils gu) {
+    public void selectDropDown(String label, String value, GenericUtils gu) throws IOException {
         WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(50,1));
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath(getDropDown(label))));
         driver.findElement(By.xpath(getDropDown(label))).click();
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath(getDropDownValue(value))));
+        scrollDrop(gu,label);
         driver.findElement(By.xpath(getDropDownValue(value))).click();
+    }
+
+    private void scrollDrop(GenericUtils gu, String label) throws IOException {
+        //Handling lazy-loaded DOM VirtualList
+        WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(4));
+        List<WebElement> elements = new ArrayList<>();
+        System.out.println(label);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(@role,'list')]")));
+        WebElement list = driver.findElement(By.xpath("//div[contains(@role,'list')]"));
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        long scrollHeight = ((Number) Objects.requireNonNull(js.executeScript(
+                "return arguments[0].scrollHeight",driver.findElement(By.xpath("//div[contains(@role,'list')]"))
+        ))).longValue();
+        long clientHeight = ((Number) Objects.requireNonNull(js.executeScript(
+                "return arguments[0].clientHeight",driver.findElement(By.xpath("//div[contains(@role,'list')]"))
+        ))).longValue();
+        int i = 0;
+        int size = 0;
+        if(scrollHeight>clientHeight){
+            while(true){
+                i=size;
+                wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//mat-option/span")));
+                elements = driver.findElements(By.xpath("//mat-option/span"));
+                size = elements.size();
+                wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//mat-option/span)"+"["+size+"]")));
+                js.executeScript("arguments[0].scrollTop +="+scrollHeight,list);
+                try{
+                    wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath("//mat-option/span"),size));
+                }catch (Exception e){
+                    js.executeScript(
+                            "arguments[0].scrollTop -="+scrollHeight/2,list
+                    );
+                    js.executeScript(
+                            "arguments[0].scrollTop +="+scrollHeight,list
+                    );
+                }
+                wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//mat-option/span)"+"["+size+"]")));
+                size=elements.size();
+                if(i==size){
+                    break;
+                }
+            }
+
+        }
+        elements = driver.findElements(By.xpath("//mat-option/span"));
+        String dropValues = "";
+        for(WebElement element:elements){
+            dropValues = dropValues.concat(element.getText().trim().concat(";"));
+        }
+        gu.importDropDownLabel(label,dropValues);
+
+
     }
 
     public void fillRowBox(String label, String value, int index) {
