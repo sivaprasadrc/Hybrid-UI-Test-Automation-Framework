@@ -3,8 +3,10 @@ Feature: Automated Process
 
   Background:
 
-#    Given User is in the Landing page
-#    When User sends username and password and clicks login
+    Given PreRequisites Switches:
+      | enableDropdownCheck | true |
+      | enableColorPallete  | true |
+      | takeScreenshot      | true |
 
   @JointHomeLoan
 
@@ -16,6 +18,7 @@ Feature: Automated Process
 #    When User selects the product "Owner Occupied" and confirm it
 #
 #    Then Page lands on opening Page and Proceed "iframeYes"
+    Given Test Data Preparation for the scenario: "<>" and "<>"
 
     And Check header: "Ready to apply for a loan with us?"
     Then Click button: "Continue"

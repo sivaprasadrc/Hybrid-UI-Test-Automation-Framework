@@ -1,8 +1,10 @@
 package context;
 
 import org.apache.poi.ss.usermodel.Workbook;
+import org.openqa.selenium.ScreenOrientation;
 import org.openqa.selenium.WebDriver;
 import managers.PageObjectManager;
+import services.ScreenshotService;
 import utils.GenericUtils;
 import services.ReportService;
 import managers.UtilityManager;
@@ -16,56 +18,91 @@ public class TestContextSetup {
     private UtilityManager utilityManager;
     private Workbook workbook;
     private ReportService reportService;
+    private ScreenshotService screenshotService;
     private Workbook template;
 
-    public WebDriver getDriver(){
+    public WebDriver getDriver() {
         return driver;
     }
-    public void setDriver(WebDriver driver){
+
+    public void setDriver(WebDriver driver) {
         this.driver = driver;
     }
 
-    public PageObjectManager getPageObjectManager(){
+    public PageObjectManager getPageObjectManager() {
         return pageObjectManager;
     }
-    public void setPageObjectManager(PageObjectManager pageObjectManager){
+
+    public void setPageObjectManager(PageObjectManager pageObjectManager) {
         this.pageObjectManager = pageObjectManager;
     }
-    public GenericUtils getGenericUtils(){
+
+    public GenericUtils getGenericUtils() {
         return genericUtils;
     }
-    public void setGenericUtils(GenericUtils genericUtils){
+
+    public void setGenericUtils(GenericUtils genericUtils) {
         this.genericUtils = genericUtils;
     }
 
-    public String getTemplateFilePath(){return templateFilePath;}
-    public void setTemplateFilePath(String templateFilePath){this.templateFilePath=templateFilePath;}
+    public String getTemplateFilePath() {
+        return templateFilePath;
+    }
 
-    public String getReportFilePath(){
+    public void setTemplateFilePath(String templateFilePath) {
+        this.templateFilePath = templateFilePath;
+    }
+
+    public String getReportFilePath() {
         return reportFilePath;
     }
-    public void setReportFilePath(String reportFilePath){
+
+    public void setReportFilePath(String reportFilePath) {
         this.reportFilePath = reportFilePath;
     }
-    public UtilityManager getUtilityManager(){
+
+    public UtilityManager getUtilityManager() {
         return utilityManager;
     }
-    public void setUtilityManager(UtilityManager utilityManager){
+
+    public void setUtilityManager(UtilityManager utilityManager) {
         this.utilityManager = utilityManager;
     }
-    public Workbook getWorkbook(){
+
+    public Workbook getWorkbook() {
         return workbook;
     }
-    public void setWorkbook(Workbook workbook){
+
+    public void setWorkbook(Workbook workbook) {
         this.workbook = workbook;
     }
-    public ReportService getReportService(){
+
+    public ReportService getReportService() {
         return reportService;
     }
-    public void setReportService(ReportService reportService){
+
+    public void setReportService(ReportService reportService) {
         this.reportService = reportService;
     }
-    public Workbook getTemplate(){return template;}
-    public void setTemplate(Workbook template){this.template=template;}
+
+    public Workbook getTemplate() {
+        return template;
+    }
+
+    public void setTemplate(Workbook template) {
+        this.template = template;
+    }
+
+    public ScreenshotService getScreenshotService(){
+        return screenshotService;
+    }
+
+    public void setScreenshotService(ScreenshotService screenshotService){
+        this.screenshotService = screenshotService;
+    }
 
 }
+
+//Why it is a POJO?
+//it is a normal Java Class, No inheritence required, No framework-specific annotation required
+//used to hold and share objects between step definition and page objects
