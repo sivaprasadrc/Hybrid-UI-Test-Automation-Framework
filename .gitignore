@@ -4,3 +4,4 @@
 *.iml
 /src/test/java/envConfig/uat.properties
 *.xlsx
+*.properties

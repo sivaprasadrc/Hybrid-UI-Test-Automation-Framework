@@ -62,7 +62,7 @@ public class ComponentFunctionalityStepDefinition {
             co = pageObjectManager.getComponents();
             co.explicitWait("header", header);
             if (takeScreenshot) {
-                screenshotService.takeScreenSHot();
+                screenshotService.takeScreenSHot(tc.getScreenshotFolderPath());
             }
             String actualHeader = co.getText("actualHeader");
             String flowTitle = co.getText("flowTitle");
@@ -82,8 +82,8 @@ public class ComponentFunctionalityStepDefinition {
 
     }
 
-    @And("User Fills Textboxes: {string}")
-    public void userFillsTextboxes(String pattern) throws InterruptedException, IOException {
+    @And("User Fills Textboxes: {string} for {string}")
+    public void userFillsTextboxes(String pattern,String key) throws InterruptedException, IOException {
         pattern = fetch(pattern,key);
         if (!pattern.isEmpty()) {
             String value;
@@ -106,8 +106,8 @@ public class ComponentFunctionalityStepDefinition {
 
     }
 
-    @And("User selects Dropdowns: {string}")
-    public void userSelectsDropdowns(String pattern) throws IOException, InterruptedException {
+    @And("User selects Dropdowns: {string} for {string}")
+    public void userSelectsDropdowns(String pattern, String key) throws IOException, InterruptedException {
         pattern = fetch(pattern,key);
         if (!pattern.isEmpty()) {
             gu = utilityManager.getUtils();
@@ -123,8 +123,8 @@ public class ComponentFunctionalityStepDefinition {
     }
 
 
-    @And("Click radio: {string}")
-    public void clickRadio(String label) {
+    @And("Click radio: {string} for {string}")
+    public void clickRadio(String label, String key) {
         label = fetch(label,key);
         if (!label.isEmpty()) {
             co = pageObjectManager.getComponents();
@@ -133,8 +133,8 @@ public class ComponentFunctionalityStepDefinition {
 
     }
 
-    @And("Click radios: {string}")
-    public void clickRadios(String pattern) {
+    @And("Click radios: {string} for {string}")
+    public void clickRadios(String pattern, String key) {
         pattern = fetch(pattern,key);
         if (!pattern.isEmpty()) {
             co = pageObjectManager.getComponents();
@@ -148,8 +148,8 @@ public class ComponentFunctionalityStepDefinition {
 
     }
 
-    @And("Click radioOptions: {string}")
-    public void clickRadioOptions(String pattern) {
+    @And("Click radioOptions: {string} for {string}")
+    public void clickRadioOptions(String pattern, String key) {
         pattern = fetch(pattern,key);
         gu = utilityManager.getUtils();
         co = pageObjectManager.getComponents();
@@ -200,8 +200,8 @@ public class ComponentFunctionalityStepDefinition {
 
     }
 
-    @And("RowSet: {string}")
-    public void rowset(String pattern) {
+    @And("RowSet: {string} for {string}")
+    public void rowset(String pattern,String key) {
         pattern = fetch(pattern,key);
         gu = utilityManager.getUtils();
         co = pageObjectManager.getComponents();
@@ -311,8 +311,10 @@ public class ComponentFunctionalityStepDefinition {
     }
 
 
-    @And("Knob the Ion: {string} {string}")
-    public void knobTheIon(String value, String pattern) {
+    @And("Knob the Ion: {string} for {string} {string} for {string}")
+    public void knobTheIon(String value, String key1, String pattern, String key2) {
+        value = fetch(value,key1);
+        pattern = fetch(pattern,key2);
         co = pageObjectManager.getComponents();
         gu = utilityManager.getUtils();
         List<String> labels = gu.keyLabels(pattern);
@@ -330,8 +332,8 @@ public class ComponentFunctionalityStepDefinition {
         }
     }
 
-    @And("User Fills Suggestion Boxes: {string}")
-    public void userFillsSuggestionBoxes(String pattern) throws InterruptedException {
+    @And("User Fills Suggestion Boxes: {string} for {string}")
+    public void userFillsSuggestionBoxes(String pattern, String key) throws InterruptedException {
         pattern = fetch(pattern,key);
         if (!pattern.isEmpty()) {
             String value;

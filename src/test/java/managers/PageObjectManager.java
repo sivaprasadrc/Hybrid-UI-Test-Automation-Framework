@@ -12,21 +12,15 @@ public class PageObjectManager {
     public LandingPage lp;
     public Components co;
     public GenericUtils gu;
-    public DocumentPage dp;
-    public GNCInterestRate gir;
-    public ValidationPage vp;
+
+    public InterestRate gir;
+
 
     public PageObjectManager(WebDriver driver){
         this.driver = driver;
     }
-    public ValidationPage getValidationPage(){
-        vp = (vp==null)?new ValidationPage(driver):vp;
-        return vp;
-    }
-    public DocumentPage getDocumentPage(){
-        dp = (dp==null)?new DocumentPage(driver):dp;
-        return dp;
-    }
+
+
 
     public LandingPage getLandingPage(){
         lp = (lp==null)?new LandingPage(driver):lp;
@@ -36,8 +30,8 @@ public class PageObjectManager {
         co = (co==null)?new Components(driver):co;
         return co;
     }
-    public GNCInterestRate getGNCInterestRate(){
-        gir = (gir==null)?new GNCInterestRate(driver,getComponents()):gir;
+    public InterestRate getGNCInterestRate(){
+        gir = (gir==null)?new InterestRate(driver,getComponents()):gir;
         return gir;
     }
 

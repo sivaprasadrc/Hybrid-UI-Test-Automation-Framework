@@ -9,6 +9,8 @@ import utils.GenericUtils;
 import services.ReportService;
 import managers.UtilityManager;
 
+import java.nio.file.Path;
+
 public class TestContextSetup {
     private WebDriver driver;
     private PageObjectManager pageObjectManager;
@@ -20,6 +22,7 @@ public class TestContextSetup {
     private ReportService reportService;
     private ScreenshotService screenshotService;
     private Workbook template;
+    private Path screenshotFolderPath;
 
     public WebDriver getDriver() {
         return driver;
@@ -99,6 +102,12 @@ public class TestContextSetup {
 
     public void setScreenshotService(ScreenshotService screenshotService){
         this.screenshotService = screenshotService;
+    }
+    public Path getScreenshotFolderPath(){
+        return screenshotFolderPath;
+    }
+    public void setScreennshotFolderPath(Path screenshotFolderpath){
+        this.screenshotFolderPath = screenshotFolderpath;
     }
 
 }

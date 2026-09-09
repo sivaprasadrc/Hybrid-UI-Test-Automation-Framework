@@ -12,12 +12,12 @@ import java.io.IOException;
 import java.time.Duration;
 import java.util.List;
 
-public class GNCInterestRate {
+public class InterestRate {
     public WebDriver driver;
     Components co;
 
 
-    public GNCInterestRate(WebDriver driver, Components co) {
+    public InterestRate(WebDriver driver, Components co) {
         this.driver = driver;
         this.co = co;
     }
@@ -74,12 +74,12 @@ public class GNCInterestRate {
                     (propertyTypeone.equals("Borrow against owned property"))
             ){
                 cfd.checkHeader("Let's talk about the property");
-                cfd.clickRadios(propertyTypeone+","+propertyLive+","+"Apartment");
+                cfd.clickRadios(propertyTypeone+","+propertyLive+","+"Apartment","");
                 cfd.clickButton("Continue");
                 if(propertyTypeone.equals("Buy a first home")){
                     if(propertyLive.equals("A home to live in")){
                         cfd.checkHeader("Australian Government 5% Deposit Scheme");
-                        cfd.clickRadio("Yes");
+                        cfd.clickRadio("Yes","");
                         cfd.clickButton("Continue");
 
                         cfd.checkHeader("Which Scheme are you interested in");
@@ -89,17 +89,17 @@ public class GNCInterestRate {
 
                     }
                     cfd.checkHeader("Property Details");
-                    cfd.clickRadios("No,New,20 yrs,Fortnightly");
-                    cfd.userFillsTextboxes("What is the estimated purchase price:500000;How much would you like to borrow:200000;How much deposit:300000");
+                    cfd.clickRadios("No,New,20 yrs,Fortnightly","");
+                    cfd.userFillsTextboxes("What is the estimated purchase price:500000;How much would you like to borrow:200000;How much deposit:300000","");
                     cfd.clickButton("Continue");
 
                     cfd.checkHeader("Let's select your product features");
-                    cfd.clickRadios(interesType+","+repaymentTYpe);
+                    cfd.clickRadios(interesType+","+repaymentTYpe,"");
                     cfd.clickButton("Continue");
 
                     cfd.checkHeader("Let's select a loan that suits you");
                     if(interesType.contains("Fixed")){
-                        cfd.clickRadios("Yes");
+                        cfd.clickRadios("Yes","");
                     }
                     wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(co.getCard(loanProductName,"Select"))));
                     interestRate = driver.findElement(By.xpath(getInterstRate(loanProductName,"Interest rate"))).getText().trim();
@@ -131,18 +131,18 @@ public class GNCInterestRate {
 
                 }else if(propertyTypeone.equals("Refinance a loan")){
                     cfd.checkHeader("Let's talk about the loan");
-                    cfd.userFillsSuggestionBoxes("Specify the property address:221");
-                    cfd.clickRadioOptions("Do you need additional fund:No;Select your preferred loan:30;Select your repayment:Weekly");
-                    cfd.userFillsTextboxes("What is the outstanding balance:5000000;How much did you pay:200000");
+                    cfd.userFillsSuggestionBoxes("Specify the property address:221","");
+                    cfd.clickRadioOptions("Do you need additional fund:No;Select your preferred loan:30;Select your repayment:Weekly","");
+                    cfd.userFillsTextboxes("What is the outstanding balance:5000000;How much did you pay:200000","");
                     cfd.clickButton("Continue");
 
                     cfd.checkHeader("Let's select your product features");
-                    cfd.clickRadios(interesType+","+repaymentTYpe);
+                    cfd.clickRadios(interesType+","+repaymentTYpe,"");
                     cfd.clickButton("Continue");
 
                     cfd.checkHeader("Let's select a loan that suits you");
                     if(interesType.contains("Fixed")){
-                        cfd.clickRadios("Yes");
+                        cfd.clickRadios("Yes","");
                     }
                     wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(co.getCard(loanProductName,"Select"))));
                     interestRate = driver.findElement(By.xpath(getInterstRate(loanProductName,"Interest rate"))).getText().trim();
@@ -163,17 +163,17 @@ public class GNCInterestRate {
 
                 }else {
                     cfd.checkHeader("Let's talk about the loan");
-                    cfd.clickRadios("No,New,20 yrs,Fortnightly");
-                    cfd.userFillsTextboxes("What is the estimated purchase price:500000;How much would you like to borrow:200000;How much deposit:300000");
+                    cfd.clickRadios("No,New,20 yrs,Fortnightly","");
+                    cfd.userFillsTextboxes("What is the estimated purchase price:500000;How much would you like to borrow:200000;How much deposit:300000","");
                     cfd.clickButton("Continue");
 
                     cfd.checkHeader("Let's select your product features");
-                    cfd.clickRadios(interesType+","+repaymentTYpe);
+                    cfd.clickRadios(interesType+","+repaymentTYpe,"");
                     cfd.clickButton("Continue");
 
                     cfd.checkHeader("Let's select a loan that suits you");
                     if(interesType.contains("Fixed")){
-                        cfd.clickRadios("Yes");
+                        cfd.clickRadios("Yes","");
                     }
                     wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(co.getCard(loanProductName,"Select"))));
                     interestRate = driver.findElement(By.xpath(getInterstRate(loanProductName,"Interest rate"))).getText().trim();

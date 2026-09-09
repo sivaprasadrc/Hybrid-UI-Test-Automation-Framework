@@ -1,7 +1,7 @@
 package stepDefinition;
 
 import io.cucumber.java.en.And;
-import pageObjects.GNCInterestRate;
+import pageObjects.InterestRate;
 import managers.PageObjectManager;
 import utils.GenericUtils;
 import services.ReportService;
@@ -14,7 +14,7 @@ public class InterestRateStepDefinition {
     PageObjectManager pageObjectManager;
     ComponentFunctionalityStepDefinition cfd;
     GenericUtils gu;
-    GNCInterestRate gir;
+    InterestRate gir;
     TestContextSetup tc;
     UtilityManager utilityManager;
     ReportService reportService;

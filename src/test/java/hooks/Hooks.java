@@ -21,6 +21,8 @@ import utils.*;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
@@ -55,7 +57,10 @@ public class Hooks {
         tc.setPageObjectManager(new PageObjectManager(tc.getDriver()));
 
         tc.setReportService(reportService);
-        workbook = reportService.initializeReport("reportie" + String.valueOf(Timestamp.from(Instant.now())).replaceAll("[^0-9]", "").substring(0, 12) + ".xlsx");
+        String timeStampie = String.valueOf(Timestamp.from(Instant.now())).replaceAll("[^0-9]", "").substring(0, 12);
+        workbook = reportService.initializeReport("reportie" + timeStampie + ".xlsx");
+        tc.setScreennshotFolderPath(Paths.get("test-output/Screenshots","reportie"+timeStampie));
+        Files.createDirectories(tc.getScreenshotFolderPath());
 
 
     }

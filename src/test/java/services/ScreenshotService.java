@@ -8,6 +8,7 @@ import utils.GenericUtils;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class ScreenshotService {
     GenericUtils gu;
@@ -17,10 +18,10 @@ public class ScreenshotService {
         this.gu = gu;
     }
 
-    public void takeScreenSHot() throws IOException {
+    public void takeScreenSHot(Path screenshotFolderPath) throws IOException {
         TakesScreenshot screenshot = (TakesScreenshot) driver;
         File source = screenshot.getScreenshotAs(OutputType.FILE);
-        File destination = new File("test-output/Screenshots/"+gu.timeStamp()+"xxx.png");
+        File destination = new File(screenshotFolderPath+"/"+gu.timeStamp()+".png");
         destination.getParentFile().mkdirs();
         Files.copy(source.toPath(),destination.toPath());
     }

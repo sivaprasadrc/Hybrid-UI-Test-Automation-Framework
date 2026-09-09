@@ -4,6 +4,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import testData.TestDataContext;
 import utils.GenericUtils;
 
 import java.io.FileNotFoundException;
@@ -13,6 +14,7 @@ import java.util.*;
 
 public class Components {
     public WebDriver driver;
+    Boolean enableDropdownCheck;
     public Components(WebDriver driver){
         this.driver = driver;
     }
@@ -226,13 +228,15 @@ public class Components {
     }
     public void selectDropDown(String label, String value, GenericUtils gu) throws IOException, InterruptedException {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(50, 1));
-
+        enableDropdownCheck = Boolean.valueOf(TestDataContext.get("enableDropdownCheck"));
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath(getDropDown(label))));
         driver.findElement(By.xpath(getDropDown(label))).click();
 
 
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath(getDropDownValue(value))));
-        scrollDrop(gu,label);
+        if(enableDropdownCheck){
+            scrollDrop(gu,label);
+        }
         driver.findElement(By.xpath(getDropDownValue(value))).click();
     }
 
@@ -283,17 +287,21 @@ public class Components {
     }
     public void fillTableDrop(String label, String value, int index,GenericUtils gu) throws IOException, InterruptedException {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10, 1));
+        enableDropdownCheck = Boolean.valueOf(TestDataContext.get("enableDropdownCheck"));
         wait.until(ExpectedConditions.presenceOfElementLocated(tableBox));
         List<WebElement> rows = driver.findElements(tableBox);
         if(index<= rows.size()){
             wait.until(ExpectedConditions.elementToBeClickable(By.xpath(getTableDrop(label,index))));
             driver.findElement(By.xpath(getTableDrop(label,index))).click();
             wait.until(ExpectedConditions.elementToBeClickable(By.xpath(getTableDrop(label,index))));
-            scrollDrop(gu,label);
+            if(enableDropdownCheck){
+                scrollDrop(gu,label);
+            }
             driver.findElement(By.xpath(getDropDownValue(value))).click();
         }
     }
     public void fillRowDrop(String label, String value, int index,GenericUtils gu) throws IOException, InterruptedException {
+        enableDropdownCheck = Boolean.valueOf(TestDataContext.get("enableDropdownCheck"));
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5000, 1));
         wait.until(ExpectedConditions.presenceOfElementLocated(tableBox));
         List<WebElement> rows = driver.findElements(tableBox);
@@ -301,7 +309,9 @@ public class Components {
             wait.until(ExpectedConditions.elementToBeClickable(By.xpath(getRowDrop(label,index))));
             driver.findElement(By.xpath(getRowDrop(label,index))).click();
             wait.until(ExpectedConditions.elementToBeClickable(By.xpath(getRowDrop(label,index))));
-            scrollDrop(gu,label);
+            if(enableDropdownCheck){
+                scrollDrop(gu,label);
+            }
             driver.findElement(By.xpath(getDropDownValue(value))).click();
         }
 
